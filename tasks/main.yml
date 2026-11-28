@@ -1,35 +1,4 @@
 ---
-- name: Update apt
-  apt:
-    update_cache: yes
-
-- name: Install Docker
-  include_role:
-    name: geerlingguy.docker
-
-- name: Install Pip role and vars for pip
-  include_role:
-    name: geerlingguy.pip
-  vars:
-    pip_install_packages:
-      - mythic
-      - docker
-      - botocore
-      - boto3
-      - requests
-    pip_executable: pip3
-    pip_package: python3-pip
- 
-
-- name: Install pydocker
-  pip:
-    name: docker
-
-- name: Install golang
-  include_role:
-    name: gantsign.golang
-
-
 - name: Download Mythic
   ansible.builtin.git:
     repo: "{{ mythic_repo }}"
@@ -41,7 +10,6 @@
   args:
     chdir: "{{ installation_path }}"
 
-  
 - name: Check and move file if present
   stat:
     path: "{{ installation_path }}/mythic-cli"
@@ -55,7 +23,6 @@
   debug:
     msg: "File has been moved to /bin/, continuing with other tasks"
   when: mythic_cli_stat.stat.exists
-
 
 - name: Check for mythic config
   stat:

@@ -22,7 +22,4 @@ galaxy_info:
     - c2
     - hacking
 
-dependencies:
-  - geerlingguy.docker
-  - geerlingguy.pip
-  - gantsign.golang
+dependencies: []
